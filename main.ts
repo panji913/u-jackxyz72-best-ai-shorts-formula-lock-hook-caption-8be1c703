@@ -4,6 +4,9 @@
 // creator can rerun the next day. Prints the whole formula to stdout.
 // Deterministic: no network, no clock, no randomness. Exit 0.
 
+import * as fs from "node:fs";
+import * as path from "node:path";
+
 const SECTIONS: string[] = [];
 
 // ---------------------------------------------------------------- LOCK 1
@@ -161,5 +164,9 @@ for (const s of SECTIONS) {
 out.push("RULE OF THE FORMULA: if a second has no number, no movement, and no");
 out.push("unanswered question in it, cut that second. The Short is 30 seconds");
 out.push("long because the formula says so, not because the footage is.");
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, "entry.txt"), out.join("\n") + "\n");
 
 console.log(out.join("\n"));
